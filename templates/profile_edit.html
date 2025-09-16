@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white shadow p-6 rounded-lg mt-10">
+  <h2 class="text-2xl font-bold mb-4 text-[#07435C]">Edit Profile</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username" class="w-full border p-2 mb-3 rounded">
+    <input type="email" name="email" placeholder="Email" class="w-full border p-2 mb-3 rounded">
+    <textarea name="bio" placeholder="Bio" class="w-full border p-2 mb-3 rounded"></textarea>
+    <input type="file" name="avatar" class="w-full border p-2 mb-3 rounded">
+    <button class="bg-green-600 text-white w-full py-2 rounded">Save Changes</button>
+  </form>
+</div>
+{% endblock %}
